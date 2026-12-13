@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- Native iOS & Android Full-Screen Home Screen App (PWA) Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Quran">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#07050f">
+    <title>Quran ⚡ مصحف الأركيد — ختمة اليوم الواحد</title>
+
+    <!-- Dynamic High-Res Neon Purple Arcade Icon & Web App Manifest Generator -->
+    <script>
+        (function setupPWA() {
+            try {
+                // Generate crisp 512x512 Neon Purple Arcade Quran Icon via Canvas
+                const canvas = document.createElement('canvas');
+                canvas.width = 512;
+                canvas.height = 512;
+                const ctx = canvas.getContext('2d');
+
+                // Deep Obsidian Background
+                const bgGrad = ctx.createLinearGradient(0, 0, 512, 512);
+                bgGrad.addColorStop(0, '#180c36');
+                bgGrad.addColorStop(0.5, '#090418');
+                bgGrad.addColorStop(1, '#261054');
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, 512, 512);
+
+                // Neon Purple Outer Glow Ring
+                ctx.strokeStyle = '#a855f7';
+                ctx.lineWidth = 14;
+                ctx.shadowColor = '#a855f7';
+                ctx.shadowBlur = 28;
+                ctx.beginPath();
+                ctx.arc(256, 256, 210, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Inner Cyan Accent Ring
+                ctx.strokeStyle = '#22d3ee';
+                ctx.lineWidth = 4;
+                ctx.shadowColor = '#22d3ee';
+                ctx.shadowBlur = 16;
+                ctx.beginPath();
+                ctx.arc(256, 256, 186, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Center Arabic Calligraphy Emblem ("القرآن")
+                ctx.shadowColor = '#fbbf24';
+                ctx.shadowBlur = 20;
+                ctx.fillStyle = '#fbbf24';
+                ctx.font = 'bold 104px serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('القرآن', 256, 238);
+
+                // Subtitle Badge ("100% ⚡")
+                ctx.shadowBlur = 10;
+                ctx.fillStyle = '#22d3ee';
+                ctx.font = 'bold 38px sans-serif';
+                ctx.fillText('⚡ ختمة يوم ⚡', 256, 332);
+
+                const iconDataUrl = canvas.toDataURL('image/png');
+
+                // Inject Apple Touch Icon & Standard Favicon
+                const appleIcon = document.createElement('link');
+                appleIcon.rel = 'apple-touch-icon';
+                appleIcon.href = iconDataUrl;
+                document.head.appendChild(appleIcon);
+
+                const favIcon = document.createElement('link');
+                favIcon.rel = 'icon';
+                favIcon.type = 'image/png';
+                favIcon.href = iconDataUrl;
+                document.head.appendChild(favIcon);
+
+                // Inject Dynamic Web App Manifest for Standalone Mode
+                const manifestObj = {
+                    name: 'Quran ⚡ مصحف الأركيد',
+                    short_name: 'Quran',
+                    start_url: window.location.href,
+                    display: 'standalone',
+                    background_color: '#07050f',
+                    theme_color: '#07050f',
+                    dir: 'rtl',
+                    lang: 'ar',
+                    icons: [
+                        {
+                            src: iconDataUrl,
+                            sizes: '512x512',
+                            type: 'image/png',
+                            purpose: 'any maskable'
+                        }
+                    ]
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
+                const manifestLink = document.createElement('link');
+                manifestLink.rel = 'manifest';
+                manifestLink.href = URL.createObjectURL(manifestBlob);
+                document.head.appendChild(manifestLink);
+            } catch (e) {
+                // Safe fallback if canvas/blob is restricted
+            }
+        })();
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Scheherazade New & Amiri for Uthmani Script, Cairo for Arcade UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@600;700;800;900&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            ui: ['Cairo', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                            quran: ['Scheherazade New', 'Amiri', 'Traditional Arabic', 'serif'],
+                        },
+                        colors: {
+                            obsidian: '#07050f',
+                            cardbg: '#100a21',
+                            panelbg: '#180f33',
+                            neonpurple: '#a855f7',
+                            electricviolet: '#7c3aed',
+                            neoncyan: '#22d3ee',
+                            neongold: '#fbbf24'
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: #07050f;
+            color: #f8fafc;
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        /* iOS Notch & Home Indicator Safe Areas */
+        .safe-top {
+            padding-top: max(0.5rem, env(safe-area-inset-top));
+        }
+
+        .safe-bottom {
+            padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+        }
+
+        /* Subtle Neon Arcade Grid Background */
+        .arcade-bg {
+            background-color: #07050f;
+            background-image:
+                radial-gradient(circle at 20% 0%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 80% 100%, rgba(34, 211, 238, 0.10) 0%, transparent 45%),
+                linear-gradient(to right, rgba(168, 85, 247, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+        }
+
+        /* Neon Glow Utilities */
+        .glow-purple {
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.45), inset 0 0 12px rgba(124, 58, 237, 0.25);
+        }
+
+        .glow-btn-primary {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #9333ea 100%);
+            box-shadow: 0 4px 20px rgba(168, 85, 247, 0.55), 0 0 0 1px rgba(216, 180, 254, 0.35);
+        }
+
+        .glow-btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        /* Animated Progress Bar Shimmer */
+        @keyframes barShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .neon-progress-fill {
+            background: linear-gradient(90deg, #7c3aed, #a855f7, #22d3ee, #a855f7, #7c3aed);
+            background-size: 200% 100%;
+            animation: barShimmer 3s linear infinite;
+            box-shadow: 0 0 14px rgba(34, 211, 238, 0.7);
+            transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Pop effect on live percentage change */
+        @keyframes pctPulse {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.16); color: #22d3ee; }
+            100% { transform: scale(1); }
+        }
+
+        .pct-animate {
+            animation: pctPulse 0.32s ease-out;
+        }
+
+        /* Focused Narrow Reading Column (Eye-Speed Optimization) */
+        .reading-column {
+            max-width: 580px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Uthmani Quran Typography */
+        .quran-script {
+            font-family: 'Scheherazade New', 'Amiri', 'Traditional Arabic', serif;
+            line-height: 2.25;
+            color: #ffffff;
+            text-rendering: optimizeLegibility;
+        }
+
+        /* Alternating Zebra Ayah Chunking (Visual Speed Trick) */
+        .ayah-block {
+            display: block;
+            padding: 10px 14px;
+            border-radius: 14px;
+            margin-bottom: 6px;
+            transition: background-color 0.2s ease;
+            border-right: 2px solid transparent;
+        }
+
+        .ayah-block-even {
+            background-color: rgba(168, 85, 247, 0.055);
+            border-right-color: rgba(168, 85, 247, 0.35);
+        }
+
+        .ayah-block-odd {
+            background-color: rgba(255, 255, 255, 0.015);
+            border-right-color: rgba(34, 211, 238, 0.22);
+        }
+
+        /* Glowing Verse Number Ornament */
+        .verse-ornament {
+            display: inline-block;
+            color: #22d3ee;
+            font-family: 'Scheherazade New', 'Amiri', serif;
+            font-size: 0.9em;
+            margin: 0 5px;
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.65);
+            user-select: none;
+        }
+
+        /* Surah Title Banner */
+        .surah-header-frame {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(24, 15, 51, 0.95), rgba(124, 58, 237, 0.35));
+            border: 1px solid rgba(168, 85, 247, 0.55);
+            box-shadow: 0 0 16px rgba(168, 85, 247, 0.25), inset 0 0 10px rgba(168, 85, 247, 0.2);
+        }
+
+        /* Smooth Stage Transition */
+        @keyframes stageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stage-enter {
+            animation: stageFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07050f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6d28d9;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="arcade-bg flex flex-col justify-between">
+
+    <!-- ==================== STICKY TOP ARCADE HUD ==================== -->
+    <header class="sticky top-0 z-40 bg-[#07050f]/95 backdrop-blur-md border-b border-purple-500/30 shadow-lg shadow-purple-950/50 safe-top">
+        <div class="max-w-3xl mx-auto px-3 pb-2 sm:px-4 sm:pb-2.5">
+
+            <!-- Row 1: Overall Khatmah + AutoSave Indicator + Utility Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-1.5 text-[11px] sm:text-xs mb-2">
+                <!-- Overall Khatmah -->
+                <div class="flex items-center gap-1.5 bg-[#180f33] border border-purple-500/30 px-2.5 py-1 rounded-xl">
+                    <span class="text-purple-300 font-bold">🏆 الختمة:</span>
+                    <span id="overall-pct" class="text-[#fbbf24] font-black">0.0%</span>
+                    <span class="text-purple-500/50">|</span>
+                    <span id="overall-juz-count" class="text-purple-200 font-bold">0/30 جزء</span>
+                </div>
+
+                <!-- Live Auto-Save Status Pill -->
+                <div id="autosave-pill" class="flex items-center gap-1.5 bg-emerald-950/85 border border-emerald-500/40 px-2.5 py-1 rounded-xl transition-transform duration-200">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="autosave-text" class="text-emerald-300 font-bold">✓ محفوظ تلقائياً • ص ١ (١/٣)</span>
+                </div>
+
+                <!-- Controls: Bookmark, Font Size, Jump Modal -->
+                <div class="flex items-center gap-1">
+                    <button id="btn-bookmark" type="button" title="حفظ علامة مرجعية هنا" class="bg-[#180f33] hover:bg-purple-900/60 active:scale-95 border border-amber-400/40 text-[#fbbf24] font-bold px-2 py-1 rounded-xl transition">
+                        🔖 <span class="hidden sm:inline">علامة</span>
+                    </button>
+                    <button id="btn-goto-bookmark" type="button" title="العودة للعلامة المحفوظة" class="hidden bg-amber-500/20 hover:bg-amber-500/30 active:scale-95 border border-[#fbbf24] text-[#fbbf24] font-extrabold px-2 py-1 rounded-xl transition">
+                        ↩️ <span id="bookmark-badge-text">ص ١</span>
+                    </button>
+                    <button id="btn-font-down" type="button" title="تصغير الخط" class="bg-[#180f33] hover:bg-purple-800/50 active:scale-95 border border-purple-500/35 text-purple-200 font-bold px-2 py-1 rounded-xl transition">
+                        A-
+                    </button>
+                    <button id="btn-font-up" type="button" title="تكبير الخط" class="bg-[#180f33] hover:bg-purple-800/50 active:scale-95 border border-purple-500/35 text-purple-200 font-bold px-2 py-1 rounded-xl transition">
+                        A+
+                    </button>
+                    <button id="btn-open-modal" type="button" class="bg-purple-600 hover:bg-purple-500 active:scale-95 text-white font-extrabold px-2.5 py-1 rounded-xl shadow-md shadow-purple-600/40 transition">
+                        🎯 انتقال
+                    </button>
+                </div>
+            </div>
+
+            <!-- Row 2: Main Juz Target & Live Neon Percentage Counter -->
+            <div class="bg-gradient-to-l from-[#180f33] via-[#211247] to-[#180f33] border border-purple-400/40 rounded-2xl p-2.5 sm:p-3 glow-purple">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-purple-600/40 border border-purple-400/50 text-purple-200 text-[11px] sm:text-xs font-extrabold px-2 py-0.5 rounded-lg">
+                            الهدف
+                        </span>
+                        <h1 id="hud-juz-name" class="text-base sm:text-xl font-black text-white">
+                            الجزء 1
+                        </h1>
+                        <span id="hud-page-label" class="text-xs sm:text-sm text-purple-300 font-bold">
+                            • صفحة 1
+                        </span>
+                    </div>
+
+                    <!-- Live Jumping Percentage Counter -->
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] text-purple-300 font-bold hidden sm:inline">إنجاز الجزء:</span>
+                        <div id="hud-juz-pct" class="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#22d3ee] via-white to-[#fbbf24] drop-shadow-[0_0_10px_rgba(168,85,247,0.85)]">
+                            0.0%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Juz Neon Progress Bar -->
+                <div class="w-full h-3 sm:h-3.5 bg-[#07050f] rounded-full p-0.5 border border-purple-500/40 overflow-hidden">
+                    <div id="hud-juz-bar" class="h-full rounded-full neon-progress-fill" style="width: 2%;"></div>
+                </div>
+
+                <!-- Micro-Stage Indicator Bar (3 Fast Stages per Page) -->
+                <div class="flex items-center justify-between gap-3 mt-2 pt-1.5 border-t border-purple-500/20 text-[11px] sm:text-xs">
+                    <div class="flex items-center gap-2">
+                        <span id="stage-pill" class="bg-[#22d3ee]/15 border border-[#22d3ee]/50 text-[#22d3ee] font-extrabold px-2.5 py-0.5 rounded-full">
+                            مرحلة 1 من 3
+                        </span>
+                        <!-- 3-Segment Mini Page Bar -->
+                        <div id="mini-stage-segments" class="flex items-center gap-1">
+                            <span class="w-5 h-1.5 rounded-full bg-[#22d3ee] shadow-[0_0_6px_#22d3ee]"></span>
+                            <span class="w-5 h-1.5 rounded-full bg-purple-900/70"></span>
+                            <span class="w-5 h-1.5 rounded-full bg-purple-900/70"></span>
+                        </div>
+                    </div>
+
+                    <span id="hud-motivation-text" class="text-purple-200 font-bold truncate">
+                        خطوة خفيفة وتخلص الصفحة ⚡
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN FOCUSED MUSHAF READER ==================== -->
+    <main id="swipe-container" class="flex-1 w-full max-w-3xl mx-auto px-3 py-3 sm:px-5 sm:py-5 flex flex-col justify-center">
+        <div class="bg-[#100a21]/95 border border-purple-500/30 rounded-3xl p-4 sm:p-7 shadow-2xl shadow-purple-950/70 min-h-[56vh] flex flex-col justify-between relative">
+
+            <!-- Top Card Metadata -->
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold border-b border-purple-500/20 pb-2.5 mb-4">
+                <span id="card-surah-title" class="text-purple-200">سورة الفاتحة</span>
+                <span class="bg-purple-950/90 border border-purple-500/40 text-[#fbbf24] px-3 py-0.5 rounded-full text-xs">
+                    ص <span id="card-page-num">1</span> • <span id="card-stage-num">1/3</span>
+                </span>
+                <span id="card-juz-badge" class="text-purple-300">الجزء 1</span>
+            </div>
+
+            <!-- Loading State -->
+            <div id="state-loading" class="flex-1 flex flex-col items-center justify-center py-14 gap-3 text-center">
+                <div class="w-12 h-12 border-4 border-purple-500/30 border-t-[#22d3ee] rounded-full animate-spin shadow-[0_0_15px_rgba(34,211,238,0.5)]"></div>
+                <p id="loading-msg" class="text-purple-100 font-extrabold text-base">جاري تحميل الجزء بالرسم العثماني الموثق...</p>
+                <p class="text-purple-400 text-xs">يتم تجهيز المراحل السريعة للقراءة الفورية</p>
+            </div>
+
+            <!-- Error Fallback State -->
+            <div id="state-error" class="hidden flex-1 flex-col items-center justify-center py-12 gap-4 text-center">
+                <div class="text-4xl">📡</div>
+                <p id="error-msg" class="text-amber-200 font-bold text-sm sm:text-base max-w-md leading-relaxed">
+                    تعذر الاتصال بالخادم حالياً. تأكد من اتصالك بالإنترنت واضغط إعادة المحاولة.
+                </p>
+                <button id="btn-retry" type="button" class="glow-btn-primary text-white font-black px-6 py-3 rounded-2xl transition">
+                    إعادة المحاولة 🔄
+                </button>
+            </div>
+
+            <!-- Centered Narrow Reading Column (Eye-Speed Optimization) -->
+            <div id="state-reader" class="hidden flex-1 flex flex-col justify-center my-auto">
+                <div id="verses-stage-box" class="reading-column quran-script stage-enter">
+                    <!-- Micro-Stage Ayahs Injected Here -->
+                </div>
+            </div>
+
+            <!-- Bottom Card Hint -->
+            <div class="mt-5 pt-2.5 border-t border-purple-500/20 flex items-center justify-between text-[11px] sm:text-xs text-purple-400 font-semibold">
+                <span>👈 اسحب أفقياً أو اضغط التالي للانتقال السريع</span>
+                <span id="card-footer-counter">صفحة 1 من 604</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== DISMISSIBLE HOME-SCREEN INSTALL TIP BANNER ==================== -->
+    <div id="pwa-install-banner" class="hidden max-w-3xl w-full mx-auto px-3 pb-2">
+        <div class="bg-gradient-to-l from-[#1d0f3d] via-[#281454] to-[#1d0f3d] border border-purple-400/50 rounded-2xl p-3 shadow-lg flex items-center justify-between gap-3 text-xs sm:text-sm">
+            <div class="flex items-center gap-2.5">
+                <span class="text-xl sm:text-2xl">📲</span>
+                <div>
+                    <p class="font-black text-white">ثبّته كتطبيق مستقل على شاشتك الرئيسية!</p>
+                    <p class="text-purple-200 text-[11px] sm:text-xs mt-0.5">
+                        في سفاري اضغط <span class="text-[#22d3ee] font-extrabold">مشاركة ⬆️</span> ثم <span class="text-[#fbbf24] font-extrabold">إضافة إلى الشاشة الرئيسية (Add to Home Screen)</span>
+                    </p>
+                </div>
+            </div>
+            <button id="btn-dismiss-pwa" type="button" aria-label="إغلاق التنبيه" class="bg-purple-950/80 hover:bg-purple-800 text-purple-200 font-black px-2.5 py-1.5 rounded-xl border border-purple-500/40 shrink-0">
+                ✕
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== BOTTOM THUMB-FRIENDLY ARCADE CONTROLS ==================== -->
+    <footer class="sticky bottom-0 z-30 bg-[#07050f]/95 backdrop-blur-md border-t border-purple-500/30 pt-3 px-3 sm:px-5 safe-bottom">
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+            <!-- Previous Stage Button (Right in RTL) -->
+            <button id="btn-prev" type="button" class="flex-1 sm:flex-initial sm:min-w-[150px] bg-[#180f33] hover:bg-purple-900/60 active:scale-95 disabled:opacity-35 disabled:pointer-events-none border border-purple-500/40 text-purple-100 font-extrabold py-3.5 px-4 rounded-2xl transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                <span>➡️</span>
+                <span>السابق</span>
+            </button>
+
+            <!-- Next Stage Primary Glowing Button (Left in RTL) -->
+            <button id="btn-next" type="button" class="flex-[2.2] sm:flex-initial sm:min-w-[250px] glow-btn-primary text-white font-black py-3.5 px-6 rounded-2xl transition flex items-center justify-center gap-2 text-base sm:text-lg">
+                <span id="btn-next-label">التالي ⚡</span>
+                <span>⬅️</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- ==================== 100% JUZ CELEBRATION MODAL ==================== -->
+    <div id="modal-celebration" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="bg-gradient-to-b from-[#23104d] to-[#07050f] border-2 border-[#fbbf24] rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-[0_0_35px_rgba(251,191,36,0.45)]">
+            <div class="inline-block bg-[#fbbf24]/20 border border-[#fbbf24] text-[#fbbf24] font-black text-xs px-4 py-1 rounded-full mb-3">
+                ⚡ LEVEL UP! إنجاز الجزء ⚡
+            </div>
+            <div class="text-5xl mb-3">🏆🔥</div>
+            <h2 id="cel-heading" class="text-2xl sm:text-3xl font-black text-white mb-2">
+                عاش يا بطل! أتممت الجزء 1
+            </h2>
+            <div class="text-4xl sm:text-5xl font-black text-[#22d3ee] my-3 drop-shadow-[0_0_14px_rgba(34,211,238,0.85)]">
+                100%
+            </div>
+            <p id="cel-body" class="text-purple-200 text-sm sm:text-base font-semibold mb-6 leading-relaxed">
+                أنجزت الجزء بالكامل! استمر بنفس السرعة والحماس في الجزء التالي.
+            </p>
+            <div class="flex flex-col gap-2.5">
+                <button id="btn-cel-next-juz" type="button" class="w-full bg-gradient-to-r from-[#fbbf24] to-amber-500 hover:from-amber-300 hover:to-amber-400 active:scale-95 text-[#07050f] font-black py-3.5 px-6 rounded-2xl text-lg transition shadow-lg shadow-amber-500/30">
+                    انطلق للجزء التالي 🚀
+                </button>
+                <button id="btn-cel-stay" type="button" class="w-full bg-[#180f33] hover:bg-purple-900/50 text-purple-300 font-bold py-2.5 px-4 rounded-xl text-sm transition">
+                    البقاء هنا
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== QUICK JUMP MODAL (JUZ & PAGE SELECTOR) ==================== -->
+    <div id="modal-jump" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-[#100a21] border border-purple-500/50 rounded-3xl max-w-lg w-full p-5 sm:p-6 glow-purple max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-purple-500/30 pb-3 mb-4">
+                <h3 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                    <span>🎯</span>
+                    <span>الانتقال السريع (الأجزاء والصفحات)</span>
+                </h3>
+                <button id="btn-close-modal" type="button" class="bg-[#180f33] hover:bg-purple-800/60 text-purple-200 px-3 py-1 rounded-xl font-bold">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Direct Page Input -->
+            <div class="mb-4">
+                <label for="input-page-num" class="block text-xs font-bold text-purple-300 mb-1.5">انتقال مباشر لرقم الصفحة (1 - 604):</label>
+                <div class="flex gap-2">
+                    <input id="input-page-num" type="number" min="1" max="604" placeholder="مثلاً: 293" class="flex-1 bg-[#07050f] border border-purple-500/40 rounded-xl px-4 py-2.5 text-white font-bold focus:outline-none focus:border-[#22d3ee]">
+                    <button id="btn-go-page" type="button" class="bg-[#22d3ee] hover:bg-cyan-300 text-[#07050f] font-black px-5 py-2.5 rounded-xl transition">
+                        انتقال
+                    </button>
+                </div>
+            </div>
+
+            <!-- 30 Juz Selector Grid -->
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-purple-300">اختر الجزء (الأجزاء المكتملة مميزة بـ ✅):</span>
+            </div>
+            <div id="juz-selector-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2 overflow-y-auto pr-1 max-h-60 mb-4">
+                <!-- 30 Juz Buttons Populated Dynamically -->
+            </div>
+
+            <!-- Reset Option -->
+            <div class="pt-3 border-t border-purple-500/20 flex items-center justify-between text-xs">
+                <span class="text-purple-400">الحفظ التلقائي نشط دائماً</span>
+                <button id="btn-reset-all" type="button" class="text-red-400 hover:text-red-300 font-bold underline">
+                    تصفير التقدم والبدء من الجزء 1
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // Standard Madani Mushaf (604 pages) Juz Start Pages
+            const JUZ_START_PAGES = [
+                1, 22, 42, 62, 82, 102, 121, 142, 162, 182,
+                201, 222, 242, 262, 282, 302, 322, 342, 362, 382,
+                402, 422, 442, 462, 482, 502, 522, 542, 562, 582
+            ];
+
+            const TOTAL_PAGES = 604;
+            const STAGES_PER_PAGE = 3;
+            const FETCH_TIMEOUT_MS = 3500;
+
+            // Safe Storage Wrapper (Zero-crash on iOS Safari / file:// / Private Browsing)
+            const memStore = {};
+            const Storage = {
+                get(key) {
+                    try {
+                        return window.localStorage.getItem(key);
+                    } catch (e) {
+                        return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
+                    }
+                },
+                set(key, val) {
+                    const str = String(val);
+                    memStore[key] = str;
+                    try {
+                        window.localStorage.setItem(key, str);
+                    } catch (e) {}
+                }
+            };
+
+            // Application State
+            const state = {
+                page: 1,
+                stage: 0, // 0-indexed stage within current page (0, 1, or 2)
+                fontSize: 27,
+                completedJuz: {}, // { "1": true, ... }
+                bookmark: null,    // { page: number, stage: number }
+                pagesCache: {},    // { [pageNumber]: { pageNumber, ayahs: [...] } }
+                loadedJuz: {},     // { [juzNumber]: true }
+                inflightJuz: {},   // { [juzNumber]: Promise }
+                renderToken: 0
+            };
+
+            // DOM Cache
+            const dom = {
+                overallPct: document.getElementById('overall-pct'),
+                overallJuzCount: document.getElementById('overall-juz-count'),
+                autosavePill: document.getElementById('autosave-pill'),
+                autosaveText: document.getElementById('autosave-text'),
+                btnBookmark: document.getElementById('btn-bookmark'),
+                btnGotoBookmark: document.getElementById('btn-goto-bookmark'),
+                bookmarkBadgeText: document.getElementById('bookmark-badge-text'),
+                btnFontDown: document.getElementById('btn-font-down'),
+                btnFontUp: document.getElementById('btn-font-up'),
+                btnOpenModal: document.getElementById('btn-open-modal'),
+                hudJuzName: document.getElementById('hud-juz-name'),
+                hudPageLabel: document.getElementById('hud-page-label'),
+                hudJuzPct: document.getElementById('hud-juz-pct'),
+                hudJuzBar: document.getElementById('hud-juz-bar'),
+                stagePill: document.getElementById('stage-pill'),
+                miniStageSegments: document.getElementById('mini-stage-segments'),
+                hudMotivationText: document.getElementById('hud-motivation-text'),
+                cardSurahTitle: document.getElementById('card-surah-title'),
+                cardPageNum: document.getElementById('card-page-num'),
+                cardStageNum: document.getElementById('card-stage-num'),
+                cardJuzBadge: document.getElementById('card-juz-badge'),
+                cardFooterCounter: document.getElementById('card-footer-counter'),
+                stateLoading: document.getElementById('state-loading'),
+                loadingMsg: document.getElementById('loading-msg'),
+                stateError: document.getElementById('state-error'),
+                errorMsg: document.getElementById('error-msg'),
+                btnRetry: document.getElementById('btn-retry'),
+                stateReader: document.getElementById('state-reader'),
+                versesStageBox: document.getElementById('verses-stage-box'),
+                swipeContainer: document.getElementById('swipe-container'),
+                pwaInstallBanner: document.getElementById('pwa-install-banner'),
+                btnDismissPwa: document.getElementById('btn-dismiss-pwa'),
+                btnPrev: document.getElementById('btn-prev'),
+                btnNext: document.getElementById('btn-next'),
+                btnNextLabel: document.getElementById('btn-next-label'),
+                modalCelebration: document.getElementById('modal-celebration'),
+                celHeading: document.getElementById('cel-heading'),
+                celBody: document.getElementById('cel-body'),
+                btnCelNextJuz: document.getElementById('btn-cel-next-juz'),
+                btnCelStay: document.getElementById('btn-cel-stay'),
+                modalJump: document.getElementById('modal-jump'),
+                btnCloseModal: document.getElementById('btn-close-modal'),
+                inputPageNum: document.getElementById('input-page-num'),
+                btnGoPage: document.getElementById('btn-go-page'),
+                juzSelectorGrid: document.getElementById('juz-selector-grid'),
+                btnResetAll: document.getElementById('btn-reset-all')
+            };
+
+            /**
+             * Convert Western numerals to Arabic-Indic digits (١، ٢، ٣)
+             */
+            function toArabicNum(n) {
+                const digits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+                return String(n).replace(/\d/g, d => digits[d]);
+            }
+
+            /**
+             * Get Juz bounds and info for a given page (1..604)
+             */
+            function getJuzMeta(pageNumber) {
+                const p = Math.max(1, Math.min(TOTAL_PAGES, pageNumber));
+                let idx = 0;
+                for (let i = JUZ_START_PAGES.length - 1; i >= 0; i--) {
+                    if (p >= JUZ_START_PAGES[i]) {
+                        idx = i;
+                        break;
+                    }
+                }
+                const juzNumber = idx + 1;
+                const startPage = JUZ_START_PAGES[idx];
+                const endPage = (idx < JUZ_START_PAGES.length - 1)
+                    ? JUZ_START_PAGES[idx + 1] - 1
+                    : TOTAL_PAGES;
+                const totalPagesInJuz = (endPage - startPage) + 1;
+                const pageIndexInJuz = p - startPage; // 0-based
+
+                return {
+                    juzNumber,
+                    startPage,
+                    endPage,
+                    totalPagesInJuz,
+                    pageIndexInJuz
+                };
+            }
+
+            /**
+             * Split a page's ayahs evenly into up to 3 micro-stages without dropping any ayah.
+             */
+            function splitPageIntoStages(ayahs) {
+                if (!Array.isArray(ayahs) || ayahs.length === 0) {
+                    return [[]];
+                }
+                const numStages = Math.min(STAGES_PER_PAGE, ayahs.length);
+                const stages = [];
+                const total = ayahs.length;
+
+                for (let s = 0; s < numStages; s++) {
+                    const startIdx = Math.floor((s * total) / numStages);
+                    const endIdx = Math.floor(((s + 1) * total) / numStages);
+                    stages.push(ayahs.slice(startIdx, endIdx));
+                }
+                return stages;
+            }
+
+            /**
+             * Get total stages count for a page (defaults to 3 before page data loads, or exact count once loaded)
+             */
+            function getStageCountForPage(pageNumber) {
+                const cached = state.pagesCache[pageNumber];
+                if (cached && Array.isArray(cached.ayahs) && cached.ayahs.length > 0) {
+                    return Math.min(STAGES_PER_PAGE, cached.ayahs.length);
+                }
+                return STAGES_PER_PAGE;
+            }
+
+            /**
+             * Triple-Layer Auto-Save (Storage JSON + Legacy Keys + URL Hash + Visual Badge)
+             */
+            function saveProgress(pulse = true) {
+                const data = {
+                    page: state.page,
+                    stage: state.stage,
+                    fontSize: state.fontSize,
+                    completedJuz: state.completedJuz,
+                    bookmark: state.bookmark,
+                    updatedAt: Date.now()
+                };
+
+                Storage.set('quran_arcade_v3_state', JSON.stringify(data));
+                Storage.set('khatmah_arcade_page', String(state.page));
+
+                try {
+                    const hashStr = `#p=${state.page}&s=${state.stage}`;
+                    if (window.history && typeof window.history.replaceState === 'function') {
+                        window.history.replaceState(null, '', hashStr);
+                    }
+                } catch (e) {
+                    try {
+                        window.location.hash = `p=${state.page}&s=${state.stage}`;
+                    } catch (inner) {}
+                }
+
+                const totalStages = getStageCountForPage(state.page);
+                const displayStage = Math.min(state.stage + 1, totalStages);
+                dom.autosaveText.textContent = `✓ محفوظ تلقائياً • ص ${toArabicNum(state.page)} (${toArabicNum(displayStage)}/${toArabicNum(totalStages)})`;
+
+                if (pulse && dom.autosavePill) {
+                    dom.autosavePill.classList.add('scale-105', 'border-emerald-300');
+                    setTimeout(() => {
+                        dom.autosavePill.classList.remove('scale-105', 'border-emerald-300');
+                    }, 280);
+                }
+            }
+
+            /**
+             * Load Saved Progress from URL Hash and Storage
+             */
+            function loadProgress() {
+                let hashPage = null;
+                let hashStage = null;
+
+                try {
+                    const mPage = window.location.hash.match(/p=(\d+)/);
+                    const mStage = window.location.hash.match(/s=(\d+)/);
+                    if (mPage) {
+                        const p = parseInt(mPage[1], 10);
+                        if (p >= 1 && p <= TOTAL_PAGES) hashPage = p;
+                    }
+                    if (mStage) {
+                        const s = parseInt(mStage[1], 10);
+                        if (s >= 0 && s < STAGES_PER_PAGE) hashStage = s;
+                    }
+                } catch (e) {}
+
+                try {
+                    const raw = Storage.get('quran_arcade_v3_state');
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed.page >= 1 && parsed.page <= TOTAL_PAGES) {
+                            state.page = parsed.page;
+                        }
+                        if (parsed.stage >= 0 && parsed.stage < STAGES_PER_PAGE) {
+                            state.stage = parsed.stage;
+                        }
+                        if (parsed.fontSize >= 20 && parsed.fontSize <= 44) {
+                            state.fontSize = parsed.fontSize;
+                        }
+                        if (parsed.completedJuz && typeof parsed.completedJuz === 'object') {
+                            state.completedJuz = parsed.completedJuz;
+                        }
+                        if (parsed.bookmark && parsed.bookmark.page >= 1 && parsed.bookmark.page <= TOTAL_PAGES) {
+                            state.bookmark = {
+                                page: parsed.bookmark.page,
+                                stage: Math.max(0, Math.min(2, parsed.bookmark.stage || 0))
+                            };
+                        }
+                    } else {
+                        const legacyPage = parseInt(Storage.get('khatmah_arcade_page'), 10);
+                        if (legacyPage >= 1 && legacyPage <= TOTAL_PAGES) {
+                            state.page = legacyPage;
+                        }
+                    }
+                } catch (e) {}
+
+                if (hashPage !== null) {
+                    state.page = hashPage;
+                    if (hashStage !== null) state.stage = hashStage;
+                }
+
+                syncBookmarkButtonUI();
+            }
+
+            /**
+             * Show Dismissible Home-Screen App Tip if not already running in standalone mode
+             */
+            function initInstallBanner() {
+                const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+                const dismissed = Storage.get('quran_pwa_tip_dismissed') === '1';
+
+                if (!isStandalone && !dismissed && dom.pwaInstallBanner) {
+                    dom.pwaInstallBanner.classList.remove('hidden');
+                }
+            }
+
+            /**
+             * Update Manual Bookmark UI
+             */
+            function syncBookmarkButtonUI() {
+                if (state.bookmark) {
+                    dom.btnGotoBookmark.classList.remove('hidden');
+                    dom.bookmarkBadgeText.textContent = `ص ${toArabicNum(state.bookmark.page)}`;
+                } else {
+                    dom.btnGotoBookmark.classList.add('hidden');
+                }
+            }
+
+            /**
+             * Fetch with strict AbortController timeout (3.5 seconds max)
+             */
+            async function fetchJsonWithTimeout(url, timeoutMs = FETCH_TIMEOUT_MS) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), timeoutMs);
+                try {
+                    const res = await fetch(url, { signal: controller.signal });
+                    clearTimeout(timer);
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    return await res.json();
+                } catch (err) {
+                    clearTimeout(timer);
+                    throw err;
+                }
+            }
+
+            /**
+             * Fetch entire Juz (~20 pages) at once from Primary API (`AlQuran Cloud`)
+             * or Automatic Fallback API (`Quran.com v4`).
+             */
+            async function loadEntireJuz(juzNumber) {
+                if (state.loadedJuz[juzNumber]) return true;
+                if (state.inflightJuz[juzNumber]) return state.inflightJuz[juzNumber];
+
+                const task = (async () => {
+                    const meta = getJuzMeta(JUZ_START_PAGES[juzNumber - 1]);
+                    let allCachedLocally = true;
+                    for (let p = meta.startPage; p <= meta.endPage; p++) {
+                        if (state.pagesCache[p]) continue;
+                        const cachedStr = Storage.get(`uthmani_p_${p}`);
+                        if (cachedStr) {
+                            try {
+                                const parsed = JSON.parse(cachedStr);
+                                if (parsed && Array.isArray(parsed.ayahs) && parsed.ayahs.length > 0) {
+                                    state.pagesCache[p] = parsed;
+                                    continue;
+                                }
+                            } catch (e) {}
+                        }
+                        allCachedLocally = false;
+                        break;
+                    }
+
+                    if (allCachedLocally) {
+                        state.loadedJuz[juzNumber] = true;
+                        return true;
+                    }
+
+                    // Primary Source: AlQuran Cloud Uthmani Juz Endpoint
+                    try {
+                        dom.loadingMsg.textContent = `جاري تحميل الجزء ${juzNumber} بالرسم العثماني الموثق...`;
+                        const json = await fetchJsonWithTimeout(
+                            `https://api.alquran.cloud/v1/juz/${juzNumber}/quran-uthmani`,
+                            FETCH_TIMEOUT_MS
+                        );
+
+                        if (json && json.code === 200 && json.data && Array.isArray(json.data.ayahs)) {
+                            const grouped = {};
+                            for (const a of json.data.ayahs) {
+                                const p = a.page;
+                                if (!grouped[p]) {
+                                    grouped[p] = { pageNumber: p, ayahs: [] };
+                                }
+                                grouped[p].ayahs.push({
+                                    numberInSurah: a.numberInSurah,
+                                    text: a.text,
+                                    surahNumber: a.surah ? a.surah.number : 1,
+                                    surahName: a.surah ? a.surah.name : '',
+                                    juz: a.juz || juzNumber
+                                });
+                            }
+
+                            Object.keys(grouped).forEach(k => {
+                                const pNum = parseInt(k, 10);
+                                state.pagesCache[pNum] = grouped[pNum];
+                                Storage.set(`uthmani_p_${pNum}`, JSON.stringify(grouped[pNum]));
+                            });
+
+                            state.loadedJuz[juzNumber] = true;
+                            return true;
+                        }
+                        throw new Error('Malformed AlQuran Cloud response');
+                    } catch (primaryErr) {
+                        // Automatic Fallback Source: Quran.com API v4 Juz Endpoint
+                        dom.loadingMsg.textContent = `جاري الاتصال بالمصدر الاحتياطي للجزء ${juzNumber}...`;
+                        const fallback = await fetchJsonWithTimeout(
+                            `https://api.quran.com/api/v4/verses/by_juz/${juzNumber}?language=ar&words=false&fields=text_uthmani,page_number,verse_key&per_page=300`,
+                            FETCH_TIMEOUT_MS
+                        );
+
+                        if (fallback && Array.isArray(fallback.verses) && fallback.verses.length > 0) {
+                            const groupedFallback = {};
+                            for (const v of fallback.verses) {
+                                const p = v.page_number;
+                                const parts = (v.verse_key || '1:1').split(':');
+                                const sNum = parseInt(parts[0], 10) || 1;
+                                const vNum = parseInt(parts[1], 10) || 1;
+                                if (!groupedFallback[p]) {
+                                    groupedFallback[p] = { pageNumber: p, ayahs: [] };
+                                }
+                                groupedFallback[p].ayahs.push({
+                                    numberInSurah: vNum,
+                                    text: v.text_uthmani,
+                                    surahNumber: sNum,
+                                    surahName: `سورة رقم ${sNum}`,
+                                    juz: juzNumber
+                                });
+                            }
+
+                            Object.keys(groupedFallback).forEach(k => {
+                                const pNum = parseInt(k, 10);
+                                state.pagesCache[pNum] = groupedFallback[pNum];
+                                Storage.set(`uthmani_p_${pNum}`, JSON.stringify(groupedFallback[pNum]));
+                            });
+
+                            state.loadedJuz[juzNumber] = true;
+                            return true;
+                        }
+                        throw new Error('Both primary and fallback Quran APIs failed');
+                    }
+                })();
+
+                state.inflightJuz[juzNumber] = task;
+                try {
+                    return await task;
+                } finally {
+                    delete state.inflightJuz[juzNumber];
+                }
+            }
+
+            /**
+             * Update Top Arcade HUD, Live Stage-Based Juz Percentage, and Mini 3-Stage Bar
+             */
+            function updateArcadeHUD() {
+                const meta = getJuzMeta(state.page);
+                const stageCount = getStageCountForPage(state.page);
+                const safeStage = Math.max(0, Math.min(stageCount - 1, state.stage));
+                state.stage = safeStage;
+
+                // Calculate exact live percentage of current Juz based on micro-stages
+                const totalStagesInJuz = meta.totalPagesInJuz * STAGES_PER_PAGE;
+                const completedStagesInJuz = (meta.pageIndexInJuz * STAGES_PER_PAGE) +
+                    Math.round(((safeStage + 1) / stageCount) * STAGES_PER_PAGE);
+
+                const rawPct = Math.min(100, Math.max(0.5, (completedStagesInJuz / totalStagesInJuz) * 100));
+                const formattedPct = rawPct >= 100 ? '100%' : `${rawPct.toFixed(1)}%`;
+
+                // Update Juz Title & Live Percentage Counter
+                dom.hudJuzName.textContent = `الجزء ${meta.juzNumber}`;
+                dom.hudPageLabel.textContent = `• صفحة ${state.page}`;
+
+                if (dom.hudJuzPct.textContent !== formattedPct) {
+                    dom.hudJuzPct.textContent = formattedPct;
+                    dom.hudJuzPct.classList.remove('pct-animate');
+                    void dom.hudJuzPct.offsetWidth;
+                    dom.hudJuzPct.classList.add('pct-animate');
+                }
+
+                dom.hudJuzBar.style.width = `${rawPct}%`;
+
+                // Update Micro-Stage Pill & 3-Segment Mini Progress Bar
+                dom.stagePill.textContent = `مرحلة ${safeStage + 1} من ${stageCount}`;
+                let segmentsHtml = '';
+                for (let i = 0; i < stageCount; i++) {
+                    if (i <= safeStage) {
+                        segmentsHtml += `<span class="w-5 sm:w-7 h-1.5 rounded-full bg-[#22d3ee] shadow-[0_0_8px_#22d3ee] transition-all"></span>`;
+                    } else {
+                        segmentsHtml += `<span class="w-5 sm:w-7 h-1.5 rounded-full bg-purple-900/70 transition-all"></span>`;
+                    }
+                }
+                dom.miniStageSegments.innerHTML = segmentsHtml;
+
+                // Motivational Dynamic Micro-Prompt
+                const isLastStageOfPage = (safeStage === stageCount - 1);
+                const isLastPageOfJuz = (state.page === meta.endPage);
+
+                if (isLastPageOfJuz && isLastStageOfPage) {
+                    dom.hudMotivationText.textContent = `🔥 المرحلة الأخيرة وتقفل الجزء ${meta.juzNumber} 100%!`;
+                    dom.hudMotivationText.className = 'text-[#fbbf24] font-black truncate';
+                } else if (isLastStageOfPage) {
+                    dom.hudMotivationText.textContent = `✨ آخر مرحلة في صفحة ${state.page}!`;
+                    dom.hudMotivationText.className = 'text-[#22d3ee] font-bold truncate';
+                } else {
+                    dom.hudMotivationText.textContent = `مرحلة خفيفة — اضغط التالي ⚡`;
+                    dom.hudMotivationText.className = 'text-purple-200 font-bold truncate';
+                }
+
+                // Overall Khatmah Progress (Stage-granular across all 604 pages)
+                const totalKhatmahStages = TOTAL_PAGES * STAGES_PER_PAGE;
+                const currentKhatmahStages = ((state.page - 1) * STAGES_PER_PAGE) +
+                    Math.round(((safeStage + 1) / stageCount) * STAGES_PER_PAGE);
+                const overallPct = Math.min(100, (currentKhatmahStages / totalKhatmahStages) * 100).toFixed(1);
+                const completedJuzCount = Object.keys(state.completedJuz).length;
+
+                dom.overallPct.textContent = `${overallPct}%`;
+                dom.overallJuzCount.textContent = `${completedJuzCount}/30 جزء`;
+
+                // Card Metadata Badges
+                dom.cardPageNum.textContent = state.page;
+                dom.cardStageNum.textContent = `${safeStage + 1}/${stageCount}`;
+                dom.cardJuzBadge.textContent = `الجزء ${meta.juzNumber}`;
+                dom.cardFooterCounter.textContent = `صفحة ${state.page} من ${TOTAL_PAGES}`;
+
+                // Bottom Navigation Buttons State
+                dom.btnPrev.disabled = (state.page === 1 && safeStage === 0);
+
+                if (state.page === TOTAL_PAGES && isLastStageOfPage) {
+                    dom.btnNextLabel.textContent = 'إتمام الختمة 🎉';
+                } else if (isLastPageOfJuz && isLastStageOfPage) {
+                    dom.btnNextLabel.textContent = `تقفيل الجزء ${meta.juzNumber} 🏆`;
+                } else if (isLastStageOfPage) {
+                    dom.btnNextLabel.textContent = `الصفحة التالية (${state.page + 1}) ⚡`;
+                } else {
+                    dom.btnNextLabel.textContent = `المرحلة التالية (${safeStage + 2}/${stageCount}) ⚡`;
+                }
+            }
+
+            /**
+             * Cleanly strip standard leading Bismillah ONLY when rendering a separate Surah header banner
+             */
+            function stripLeadingBismillahForBanner(text) {
+                const prefixes = [
+                    'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
+                    'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+                    'بِسْمِ اللهِ الرَّحْمنِ الرَّحِيمِ'
+                ];
+                for (const p of prefixes) {
+                    if (text.startsWith(p)) {
+                        return text.slice(p.length).trim();
+                    }
+                }
+                return text;
+            }
+
+            /**
+             * Render the active Micro-Stage Ayahs inside the centered reading column
+             */
+            function renderActiveStage() {
+                const pageData = state.pagesCache[state.page];
+                if (!pageData || !Array.isArray(pageData.ayahs)) return;
+
+                const stages = splitPageIntoStages(pageData.ayahs);
+                const safeStage = Math.max(0, Math.min(stages.length - 1, state.stage));
+                state.stage = safeStage;
+
+                const stageAyahs = stages[safeStage];
+                const container = dom.versesStageBox;
+
+                // Retrigger subtle entrance animation
+                container.classList.remove('stage-enter');
+                void container.offsetWidth;
+                container.classList.add('stage-enter');
+                container.style.fontSize = `${state.fontSize}px`;
+                container.innerHTML = '';
+
+                // Collect Surah names across the full page for the top header
+                const pageSurahs = new Set();
+                pageData.ayahs.forEach(a => {
+                    if (a.surahName) pageSurahs.add(a.surahName);
+                });
+                if (pageSurahs.size > 0) {
+                    dom.cardSurahTitle.textContent = Array.from(pageSurahs).join(' • ');
+                }
+
+                stageAyahs.forEach((ayah, idx) => {
+                    let displayText = ayah.text;
+
+                    // If Ayah 1 of a Surah starts in this stage, render ornamental Surah banner
+                    if (ayah.numberInSurah === 1) {
+                        const banner = document.createElement('div');
+                        banner.className = 'surah-header-frame rounded-2xl py-2 px-4 my-3 text-center';
+                        banner.innerHTML = `<span class="font-quran text-xl sm:text-2xl text-[#fbbf24] font-bold">${ayah.surahName || ''}</span>`;
+                        container.appendChild(banner);
+
+                        // Display separate Bismillah for all Surahs except Surah 1 (Al-Fatihah) and Surah 9 (At-Tawbah)
+                        if (ayah.surahNumber !== 1 && ayah.surahNumber !== 9) {
+                            const bismillahEl = document.createElement('div');
+                            bismillahEl.className = 'font-quran text-center text-[#e9d5ff] text-xl sm:text-2xl mb-3 mt-1';
+                            bismillahEl.textContent = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+                            container.appendChild(bismillahEl);
+                            displayText = stripLeadingBismillahForBanner(displayText);
+                        }
+                    }
+
+                    // Alternating Zebra Ayah Chunking for effortless eye speed
+                    const block = document.createElement('div');
+                    block.className = `ayah-block ${idx % 2 === 0 ? 'ayah-block-even' : 'ayah-block-odd'}`;
+
+                    const textNode = document.createElement('span');
+                    textNode.textContent = displayText + ' ';
+
+                    const ornament = document.createElement('span');
+                    ornament.className = 'verse-ornament';
+                    ornament.textContent = `﴿${toArabicNum(ayah.numberInSurah)}﴾`;
+
+                    block.appendChild(textNode);
+                    block.appendChild(ornament);
+                    container.appendChild(block);
+                });
+            }
+
+            /**
+             * Navigate to a specific (page, stage) cleanly
+             */
+            async function navigateTo(targetPage, targetStage = 0) {
+                const token = ++state.renderToken;
+                state.page = Math.max(1, Math.min(TOTAL_PAGES, targetPage));
+                state.stage = Math.max(0, targetStage);
+
+                const meta = getJuzMeta(state.page);
+
+                if (state.pagesCache[state.page]) {
+                    dom.stateLoading.classList.add('hidden');
+                    dom.stateError.classList.add('hidden');
+                    dom.stateError.classList.remove('flex');
+                    dom.stateReader.classList.remove('hidden');
+
+                    updateArcadeHUD();
+                    renderActiveStage();
+                    saveProgress(true);
+                    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+
+                    if (meta.pageIndexInJuz >= Math.floor(meta.totalPagesInJuz / 2) && meta.juzNumber < 30) {
+                        loadEntireJuz(meta.juzNumber + 1).catch(() => {});
+                    }
+                    return;
+                }
+
+                updateArcadeHUD();
+                saveProgress(false);
+                dom.stateLoading.classList.remove('hidden');
+                dom.stateReader.classList.add('hidden');
+                dom.stateError.classList.add('hidden');
+                dom.stateError.classList.remove('flex');
+
+                try {
+                    await loadEntireJuz(meta.juzNumber);
+                    if (token !== state.renderToken) return;
+
+                    dom.stateLoading.classList.add('hidden');
+                    dom.stateError.classList.add('hidden');
+                    dom.stateError.classList.remove('flex');
+                    dom.stateReader.classList.remove('hidden');
+
+                    updateArcadeHUD();
+                    renderActiveStage();
+                    saveProgress(true);
+                    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+                } catch (err) {
+                    if (token !== state.renderToken) return;
+                    dom.stateLoading.classList.add('hidden');
+                    dom.stateReader.classList.add('hidden');
+                    dom.stateError.classList.remove('hidden');
+                    dom.stateError.classList.add('flex');
+                    dom.errorMsg.textContent = 'تعذر تحميل الآيات (انتهت مهلة الاتصال أو لا يوجد إنترنت). اضغط إعادة المحاولة.';
+                }
+            }
+
+            /**
+             * Advance 1 Micro-Stage forward (or complete Juz / advance to next page)
+             */
+            function goNextStage() {
+                const stageCount = getStageCountForPage(state.page);
+                const meta = getJuzMeta(state.page);
+
+                if (state.stage < stageCount - 1) {
+                    navigateTo(state.page, state.stage + 1);
+                    return;
+                }
+
+                if (state.page === meta.endPage) {
+                    state.completedJuz[meta.juzNumber] = true;
+                    saveProgress(false);
+                    updateArcadeHUD();
+                    openJuzCelebration(meta.juzNumber);
+                    return;
+                }
+
+                if (state.page < TOTAL_PAGES) {
+                    navigateTo(state.page + 1, 0);
+                }
+            }
+
+            /**
+             * Go 1 Micro-Stage backward
+             */
+            function goPrevStage() {
+                if (state.stage > 0) {
+                    navigateTo(state.page, state.stage - 1);
+                    return;
+                }
+                if (state.page > 1) {
+                    const prevPage = state.page - 1;
+                    const prevStageCount = getStageCountForPage(prevPage);
+                    navigateTo(prevPage, prevStageCount - 1);
+                }
+            }
+
+            /**
+             * Open 100% Juz Level-Up Celebration Modal
+             */
+            function openJuzCelebration(juzNum) {
+                const remaining = 30 - juzNum;
+                if (remaining > 0) {
+                    dom.celHeading.textContent = `عاش يا بطل! خلصت الجزء ${juzNum}`;
+                    dom.celBody.textContent = `أتممت الجزء ${juzNum} بنسبة 100%! متبقي لك ${remaining} جزء على ختمة اليوم الواحد. انطلق للجزء التالي بنفس القوة!`;
+                    dom.btnCelNextJuz.textContent = `انطلق للجزء ${juzNum + 1} 🚀`;
+                    dom.btnCelNextJuz.onclick = () => {
+                        dom.modalCelebration.classList.add('hidden');
+                        dom.modalCelebration.classList.remove('flex');
+                        navigateTo(state.page + 1, 0);
+                    };
+                } else {
+                    dom.celHeading.textContent = `الله أكبر! أتممت ختمة القرآن كاملة! 🎉`;
+                    dom.celBody.textContent = `تقبل الله طاعتك وختمتك في يوم واحد (30 جزء — 604 صفحات بنسبة 100%). إنجاز عظيم!`;
+                    dom.btnCelNextJuz.textContent = `ابدأ ختمة جديدة من الجزء 1 🔄`;
+                    dom.btnCelNextJuz.onclick = () => {
+                        state.completedJuz = {};
+                        dom.modalCelebration.classList.add('hidden');
+                        dom.modalCelebration.classList.remove('flex');
+                        navigateTo(1, 0);
+                    };
+                }
+
+                dom.modalCelebration.classList.remove('hidden');
+                dom.modalCelebration.classList.add('flex');
+            }
+
+            /**
+             * Build 30 Juz Selector Grid inside Quick Jump Modal
+             */
+            function renderJuzSelectorGrid() {
+                dom.juzSelectorGrid.innerHTML = '';
+                JUZ_START_PAGES.forEach((startP, idx) => {
+                    const jNum = idx + 1;
+                    const isDone = Boolean(state.completedJuz[jNum]);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = isDone
+                        ? 'bg-emerald-950/70 hover:bg-emerald-800/70 border border-emerald-400/50 rounded-xl py-2 px-1.5 text-center transition active:scale-95'
+                        : 'bg-[#180f33] hover:bg-purple-600 border border-purple-500/40 rounded-xl py-2 px-1.5 text-center transition active:scale-95';
+
+                    btn.innerHTML = `
+                        <div class="text-white font-black text-xs sm:text-sm">${isDone ? '✅ ' : ''}الجزء ${jNum}</div>
+                        <div class="text-[11px] text-purple-300 font-semibold">ص ${startP}</div>
+                    `;
+                    btn.addEventListener('click', () => {
+                        closeJumpModal();
+                        navigateTo(startP, 0);
+                    });
+                    dom.juzSelectorGrid.appendChild(btn);
+                });
+            }
+
+            function openJumpModal() {
+                renderJuzSelectorGrid();
+                dom.inputPageNum.value = state.page;
+                dom.modalJump.classList.remove('hidden');
+                dom.modalJump.classList.add('flex');
+            }
+
+            function closeJumpModal() {
+                dom.modalJump.classList.add('hidden');
+                dom.modalJump.classList.remove('flex');
+            }
+
+            /**
+             * Bind All User Events
+             */
+            function bindEvents() {
+                dom.btnNext.addEventListener('click', goNextStage);
+                dom.btnPrev.addEventListener('click', goPrevStage);
+                dom.btnRetry.addEventListener('click', () => navigateTo(state.page, state.stage));
+
+                if (dom.btnDismissPwa) {
+                    dom.btnDismissPwa.addEventListener('click', () => {
+                        dom.pwaInstallBanner.classList.add('hidden');
+                        Storage.set('quran_pwa_tip_dismissed', '1');
+                    });
+                }
+
+                // Font Size Controls
+                dom.btnFontUp.addEventListener('click', () => {
+                    if (state.fontSize < 44) {
+                        state.fontSize += 2;
+                        dom.versesStageBox.style.fontSize = `${state.fontSize}px`;
+                        saveProgress(false);
+                    }
+                });
+
+                dom.btnFontDown.addEventListener('click', () => {
+                    if (state.fontSize > 20) {
+                        state.fontSize -= 2;
+                        dom.versesStageBox.style.fontSize = `${state.fontSize}px`;
+                        saveProgress(false);
+                    }
+                });
+
+                // Manual Bookmark Controls
+                dom.btnBookmark.addEventListener('click', () => {
+                    state.bookmark = { page: state.page, stage: state.stage };
+                    syncBookmarkButtonUI();
+                    saveProgress(true);
+                    dom.autosaveText.textContent = `🔖 تم حفظ العلامة • ص ${toArabicNum(state.page)} (${toArabicNum(state.stage + 1)}/٣)`;
+                });
+
+                dom.btnGotoBookmark.addEventListener('click', () => {
+                    if (state.bookmark) {
+                        navigateTo(state.bookmark.page, state.bookmark.stage);
+                    }
+                });
+
+                // Celebration Modal Stay Button
+                dom.btnCelStay.addEventListener('click', () => {
+                    dom.modalCelebration.classList.add('hidden');
+                    dom.modalCelebration.classList.remove('flex');
+                });
+
+                // Quick Jump Modal Controls
+                dom.btnOpenModal.addEventListener('click', openJumpModal);
+                dom.btnCloseModal.addEventListener('click', closeJumpModal);
+
+                dom.btnGoPage.addEventListener('click', () => {
+                    const target = parseInt(dom.inputPageNum.value, 10);
+                    if (target >= 1 && target <= TOTAL_PAGES) {
+                        closeJumpModal();
+                        navigateTo(target, 0);
+                    }
+                });
+
+                dom.inputPageNum.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') dom.btnGoPage.click();
+                });
+
+                dom.btnResetAll.addEventListener('click', () => {
+                    state.completedJuz = {};
+                    state.bookmark = null;
+                    syncBookmarkButtonUI();
+                    closeJumpModal();
+                    navigateTo(1, 0);
+                });
+
+                // iOS Safari & Mobile Background Auto-Save
+                document.addEventListener('visibilitychange', () => {
+                    if (document.visibilityState === 'hidden') saveProgress(false);
+                });
+                window.addEventListener('pagehide', () => saveProgress(false));
+                window.addEventListener('beforeunload', () => saveProgress(false));
+
+                // Keyboard Arrow Navigation (RTL: Left = Next, Right = Prev)
+                document.addEventListener('keydown', (e) => {
+                    if (!dom.modalJump.classList.contains('hidden') || !dom.celebrationModal.classList.contains('hidden')) {
+                        return;
+                    }
+                    if (e.key === 'ArrowLeft') goNextStage();
+                    else if (e.key === 'ArrowRight') goPrevStage();
+                });
+
+                // Horizontal Swipe Gesture (Ignores vertical scrolling)
+                let startX = 0;
+                let startY = 0;
+
+                dom.swipeContainer.addEventListener('touchstart', (e) => {
+                    if (e.changedTouches && e.changedTouches[0]) {
+                        startX = e.changedTouches[0].screenX;
+                        startY = e.changedTouches[0].screenY;
+                    }
+                }, { passive: true });
+
+                dom.swipeContainer.addEventListener('touchend', (e) => {
+                    if (!e.changedTouches || !e.changedTouches[0]) return;
+                    const dx = e.changedTouches[0].screenX - startX;
+                    const dy = e.changedTouches[0].screenY - startY;
+
+                    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                        if (dx > 0) goNextStage();
+                        else goPrevStage();
+                    }
+                }, { passive: true });
+            }
+
+            // Initialize Application
+            function bootstrap() {
+                loadProgress();
+                initInstallBanner();
+                bindEvents();
+                navigateTo(state.page, state.stage);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', bootstrap);
+            } else {
+                bootstrap();
+            }
+        })();
+    </script>
